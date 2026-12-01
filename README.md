@@ -26,3 +26,17 @@ Semantic tags make the code structure clearer. They not only make the code easie
 3. Why must some class names and ID names be typed exactly as instructed in the lab?
 
 Because the subsequent CSS styles and JavaScript interactions (like in Lab 6 and Lab 7) will directly use these specific IDs and class names to find and manipulate the elements. If the names don't match, the scripts won't be able to find the targets, causing the features to fail.
+
+## Week 5 reflection
+
+1. Which CSS idea (box model, flexbox or media query) made the biggest difference, and why?
+
+Media queries made the biggest difference because they allowed the product grid to adapt seamlessly to different screen sizes. By adjusting the number of columns based on the viewport width, the layout became fully responsive and user-friendly on mobile devices.
+
+2. What did DevTools show me that I couldn't see in my code?
+
+While inspecting the Network panel, DevTools revealed that my `script.js` file was loading with a size of 0 bytes and no 200 status. This was a crucial detail I couldn't see just by reading the code in VS Code, and it immediately explained why the "Add" button had no click events attached to it.
+
+3. One change I tried in DevTools and kept.
+
+I used the Elements panel to temporarily move the `<script>` tag from the `<head>` section to just before the closing `</body>` tag. Once I confirmed this fixed the issue by ensuring the DOM loaded before the JavaScript executed, I applied the exact same change to my `index.html` file in VS Code.

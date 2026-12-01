@@ -56,19 +56,26 @@ main {
 h2 {
     color: var(--brand);        /* 每一个h2以主色显示 */
 }
-/* 步骤6：产品卡片排列 (Flexbox) */
 .product-grid {
-    display: flex;              /* 显示：Flex */
-    flex-wrap: wrap;            /* 空间不够时绕到新一行 */
-    gap: 16px;                  /* 中间保持16px间距 */
+    display: grid;
+    /* 固定显示 3 列，每列等宽 */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
 }
-
+/* 步骤6：产品卡片排列 (Flexbox) */
+/* 找到第66行，改成这样 */
 .item {
-    flex: 1 1 120px;            /* 弹性：放大、缩小，最小140px */
+    flex: 1 1 120px;
     background-color: var(--card);
-    border-radius: 8px;         /* 圆角 */
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* 柔和阴影 */
-    padding: 8px;               /* 给卡片内部留点空间 */
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px;           /* 把原来的8px改大一点，卡片更透气 */
+    
+    /* 👇 新增下面这三行，让卡片内容垂直居中排列 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;     
+    text-align: center;      
 }
 
 .icon {
@@ -139,4 +146,18 @@ input, select {
         flex: 1;                   /* 订单区占据 1 份宽度 */
         margin-top: 0;             /* 移除刚才加的顶部边距 */
     }
+}
+
+/* 控制商品图标（那个 span 标签） */
+.item span[role="img"] {
+    font-size: 2rem;      /* 让图标变大一点 */
+    line-height: 1;       /* 消除多余的高度 */
+    border: none;         /* 关键：去掉可能存在的边框 */
+    background: none;     /* 关键：去掉背景色 */
+    display: block;       /* 让它在卡片顶部独占一行 */
+    margin-bottom: 10px;  /* 和下面的商品名留点距离 */
+}
+/* 让带有 wide-item 类的卡片占据两列的宽度 */
+.wide-item {
+    grid-column: span 3; 
 }
