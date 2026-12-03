@@ -161,3 +161,30 @@ input, select {
 .wide-item {
     grid-column: span 3; 
 }
+/* 6b. Clear order button */
+.secondary {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+  margin-bottom: 12px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.secondary:hover {
+  background: #2e7d32;
+  color: #ffffff;
+}
+
+/* 6b. Clear order button */
+.secondary {
+  background: white;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  margin-bottom: 12px;
+}
+
+.secondary:hover {
+  background: var(--paper);
+}

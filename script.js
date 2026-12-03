@@ -1,3 +1,4 @@
+const clearButton = document.querySelector("#clear");
 // 1. Find the parts of the page we need to work with
 const addButtons = document.querySelectorAll(".add");
 const orderList = document.querySelector("#order-list");
@@ -28,7 +29,7 @@ addButtons.forEach(function (button) {
     // Update the running total
     total = total + price;
     itemCount = itemCount + 1;
-    totalText.textContent = total;
+    totalText.textContent = "Total: ¥" + total;
   });
 });
 
@@ -60,3 +61,18 @@ function showMessage(text, type) {
   message.className = "message " + type;
   message.hidden = false;
 }
+
+// 4. Clear the order and start again
+function clearOrder() {
+  total = 0;
+  itemCount = 0;
+  totalText.textContent = "Total: ¥" + total;
+  orderList.textContent = "";
+
+  const empty = document.createElement("li");
+  empty.className = "empty";
+  empty.textContent = "Nothing added yet.";
+  orderList.appendChild(empty);
+}
+
+clearButton.addEventListener("click", clearOrder);

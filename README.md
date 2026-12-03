@@ -40,3 +40,17 @@ While inspecting the Network panel, DevTools revealed that my `script.js` file w
 3. One change I tried in DevTools and kept.
 
 I used the Elements panel to temporarily move the `<script>` tag from the `<head>` section to just before the closing `</body>` tag. Once I confirmed this fixed the issue by ensuring the DOM loaded before the JavaScript executed, I applied the exact same change to my `index.html` file in VS Code.
+
+## Week 6 Reflection
+
+**1. In my own words, what happens between clicking Add and the total changing?**
+
+When I click an Add button, the click event fires and my listener runs the addItem function. That function reads the item name and price from the button's data attributes, converts the price into a number, then creates a new li element and adds it to the order list so it appears on the page. Finally it adds that price to the total variable and updates the total text on screen.
+
+**2. Describe one bug you hit (or made on purpose), the clue I saw, and the fix.**
+
+My Clear order button did nothing when I clicked it, and the page seemed to reload every time. The clue was that the whole page flashed and the order disappeared instantly, which made me think a form was being submitted. I found the button was missing type="button", so the browser treated it as a submit button, and adding type="button" fixed it.
+
+**3. Why did we put the Clear steps in a named function?**
+
+Putting the steps in a function called clearOrder means I can reuse them without writing the same code twice. In Lab 7 I will need to clear the order after a successful form submission, so I can simply call clearOrder() there. It also makes the code easier to read, because the function name explains what that block of code does.
